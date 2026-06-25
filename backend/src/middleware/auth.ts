@@ -31,3 +31,10 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction): v
     next(unauthorized('Invalid or expired token'));
   }
 }
+
+// Returns the authenticated user id, narrowing the optional type. requireAuth
+// guarantees it is present on protected routes; this is a defensive fallback.
+export function getUserId(req: Request): string {
+  if (!req.userId) throw unauthorized();
+  return req.userId;
+}

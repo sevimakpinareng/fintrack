@@ -3,6 +3,8 @@ import express from 'express';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import categoryRoutes from './modules/categories/categories.routes.js';
+import transactionRoutes from './modules/transactions/transactions.routes.js';
 
 // Build the Express app without starting a server, so tests can import it
 // and drive it with supertest.
@@ -23,6 +25,8 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/categories', categoryRoutes);
+  app.use('/api/transactions', transactionRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
