@@ -22,17 +22,15 @@
 
 ## 🔗 Live Demo
 
-> **[View the live demo →](#)** _(link coming soon — see [Deployment](docs/DEPLOYMENT.md))_
+> ### **[🚀 View the live demo →](https://pleasant-friendship-production-9b39.up.railway.app)**
 
-Demo credentials once deployed: register any email/password — data is scoped per account.
+No sign-up barrier: **register with any email and password** to explore — data is scoped per account, so you get your own clean workspace.
 
 ## 📸 Screenshots
 
-| Dashboard | Add transaction | Over-budget warning |
-| :---: | :---: | :---: |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Add transaction](docs/screenshots/add-transaction.png) | ![Over budget](docs/screenshots/over-budget.png) |
-
-_(Drop images into `docs/screenshots/` — see the [placeholder guide](docs/screenshots/README.md).)_
+| Login | Dashboard | Add transaction | Over-budget warning |
+| :---: | :---: | :---: | :---: |
+| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) | ![Add transaction](docs/screenshots/add-transaction.png) | ![Over budget](docs/screenshots/over-budget.png) |
 
 ## ✨ Features
 
