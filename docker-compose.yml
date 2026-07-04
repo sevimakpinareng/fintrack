@@ -48,8 +48,9 @@ services:
         # Baked into the static bundle; must be reachable from the browser.
         VITE_API_URL: ${VITE_API_URL:-http://localhost:4000}
     restart: unless-stopped
+    # nginx listens on $PORT inside the container (defaults to 8080).
     ports:
-      - "${FRONTEND_PORT:-8080}:80"
+      - "${FRONTEND_PORT:-8080}:8080"
     depends_on:
       - backend
 

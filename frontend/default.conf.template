@@ -1,5 +1,9 @@
 server {
-  listen 80;
+  # Rendered at container start by nginx's envsubst entrypoint
+  # (/docker-entrypoint.d/20-envsubst-on-templates.sh) so we listen on the
+  # port the platform assigns via $PORT (Railway, etc.). Defaults to 8080
+  # locally (see the PORT env in the Dockerfile / docker-compose).
+  listen ${PORT};
   server_name _;
 
   root /usr/share/nginx/html;
