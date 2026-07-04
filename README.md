@@ -4,8 +4,7 @@
 
 ### Personal finance & spending analytics — track income and expenses, categorize them, set a monthly budget, and get warned before you overspend.
 
-<!-- Update the owner/repo below if your GitHub path differs from sevimakpinareng/fintrack -->
-[![CI](https://github.com/sevimakpinareng/fintrack/actions/workflows/ci.yml/badge.svg)](https://github.com/sevimakpinareng/fintrack/actions/workflows/ci.yml)
+[![CI](https://github.com/sevimakpinareng/fintrack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sevimakpinareng/fintrack/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
