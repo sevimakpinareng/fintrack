@@ -18,24 +18,20 @@ const STATUS_META: Record<BudgetStatusLevel, { label: string; message: string }>
   over: { label: 'Over budget', message: "You've exceeded this month's budget." },
 };
 
+// A full-width ledger line rather than a boxed widget — the budget read as
+// part of the page's flow, not a card competing with the others.
 export function BudgetStatusCard({ month, status, onEdit }: BudgetStatusCardProps) {
-  // Empty state: no budget set for this month yet.
   if (!status) {
     return (
-      <section className={styles.card} data-status="none">
-        <div className={styles.head}>
-          <div>
-            <p className={styles.eyebrow}>Monthly budget</p>
-            <h2 className={styles.month}>{formatMonthLabel(month)}</h2>
-          </div>
-        </div>
-        <div className={styles.empty}>
+      <div className={styles.row} data-status="none">
+        <div className={styles.label}>
+          <span className={styles.eyebrow}>Monthly budget — {formatMonthLabel(month)}</span>
           <p className={styles.emptyText}>No budget set for this month yet.</p>
-          <Button variant="primary" onClick={onEdit}>
-            Set a budget
-          </Button>
         </div>
-      </section>
+        <Button variant="secondary" onClick={onEdit}>
+          Set a budget
+        </Button>
+      </div>
     );
   }
 
@@ -44,55 +40,48 @@ export function BudgetStatusCard({ month, status, onEdit }: BudgetStatusCardProp
   const remainingNegative = status.remaining.startsWith('-');
 
   return (
-    <section className={styles.card} data-status={status.status}>
-      <div className={styles.head}>
-        <div>
-          <p className={styles.eyebrow}>Monthly budget</p>
-          <h2 className={styles.month}>{formatMonthLabel(month)}</h2>
-        </div>
-        <div className={styles.headRight}>
+    <div className={styles.row} data-status={status.status}>
+      <div className={styles.label}>
+        <span className={styles.eyebrow}>
+          Monthly budget — {formatMonthLabel(month)}
           <span className={styles.pill} data-status={status.status}>
             {meta.label}
           </span>
-          <Button variant="secondary" onClick={onEdit}>
-            Edit
-          </Button>
-        </div>
-      </div>
+        </span>
 
-      <div className={styles.amounts}>
-        <div className={styles.spent}>
+        <div className={styles.meterLine}>
           <span className={`${styles.spentValue} tabular`}>{formatMoney(status.totalSpent)}</span>
-          <span className={styles.spentLabel}>
-            spent of {formatMoney(status.monthlyLimit)}
+          <span className={styles.spentOf}>of {formatMoney(status.monthlyLimit)}</span>
+          <span className={styles.percent} data-status={status.status}>
+            {status.percentageUsed}%
           </span>
         </div>
-        <div className={styles.percent} data-status={status.status}>
-          {status.percentageUsed}%
+
+        <div
+          className={styles.track}
+          role="progressbar"
+          aria-valuenow={status.percentageUsed}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`Budget usage: ${status.percentageUsed}%`}
+        >
+          <div className={styles.fill} data-status={status.status} style={{ width: `${barWidth}%` }} />
+        </div>
+
+        <div className={styles.footer}>
+          <span className={styles.message} data-status={status.status}>
+            {meta.message}
+          </span>
+          <span className={`${styles.remaining} tabular`} data-negative={remainingNegative}>
+            {remainingNegative
+              ? `${formatMoney(status.remaining.slice(1))} over`
+              : `${formatMoney(status.remaining)} left`}
+          </span>
         </div>
       </div>
-
-      <div
-        className={styles.track}
-        role="progressbar"
-        aria-valuenow={status.percentageUsed}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={`Budget usage: ${status.percentageUsed}%`}
-      >
-        <div className={styles.fill} data-status={status.status} style={{ width: `${barWidth}%` }} />
-      </div>
-
-      <div className={styles.footer}>
-        <span className={styles.message} data-status={status.status}>
-          {meta.message}
-        </span>
-        <span className={`${styles.remaining} tabular`} data-negative={remainingNegative}>
-          {remainingNegative
-            ? `${formatMoney(status.remaining.slice(1))} over`
-            : `${formatMoney(status.remaining)} left`}
-        </span>
-      </div>
-    </section>
+      <Button variant="secondary" onClick={onEdit}>
+        Edit
+      </Button>
+    </div>
   );
 }

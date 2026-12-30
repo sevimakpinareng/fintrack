@@ -1,5 +1,6 @@
 import type { Transaction } from '../types';
 import { formatDate, formatMoney } from '../lib/format';
+import { ReceiptIcon, TrashIcon } from './ui/Icons';
 import styles from './TransactionList.module.css';
 
 interface TransactionListProps {
@@ -18,6 +19,9 @@ export function TransactionList({
   if (transactions.length === 0) {
     return (
       <div className={styles.empty}>
+        <div className={styles.emptyIcon} aria-hidden="true">
+          <ReceiptIcon width={22} height={22} />
+        </div>
         <p className={styles.emptyText}>No transactions yet.</p>
         <p className={styles.emptyHint}>Add your first income or expense to get started.</p>
       </div>
@@ -33,39 +37,30 @@ export function TransactionList({
           : 'Uncategorized';
         return (
           <li key={tx.id} className={styles.row}>
-            <div className={styles.left}>
-              <span
-                className={styles.dot}
-                data-type={tx.type}
-                aria-hidden="true"
-              />
-              <div className={styles.meta}>
-                <span className={styles.desc}>
-                  {tx.description?.trim() || (isExpense ? 'Expense' : 'Income')}
-                </span>
-                <span className={styles.sub}>
-                  {categoryLabel} · {formatDate(tx.date)}
-                </span>
-              </div>
-            </div>
-            <div className={styles.right}>
-              <span
-                className={`${styles.amount} tabular`}
-                data-type={tx.type}
-              >
-                {isExpense ? '−' : '+'}
-                {formatMoney(tx.amount)}
+            <span className={styles.date}>{formatDate(tx.date)}</span>
+            <div className={styles.meta}>
+              <span className={styles.desc}>
+                {tx.description?.trim() || (isExpense ? 'Expense' : 'Income')}
               </span>
-              <button
-                className={styles.delete}
-                onClick={() => onDelete(tx.id)}
-                disabled={deletingId === tx.id}
-                aria-label="Delete transaction"
-                title="Delete"
-              >
-                {deletingId === tx.id ? '…' : '✕'}
-              </button>
+              <span className={styles.category}>{categoryLabel}</span>
             </div>
+            <span className={`${styles.amount} tabular`} data-type={tx.type}>
+              {isExpense ? '−' : '+'}
+              {formatMoney(tx.amount)}
+            </span>
+            <button
+              className={styles.delete}
+              onClick={() => onDelete(tx.id)}
+              disabled={deletingId === tx.id}
+              aria-label="Delete transaction"
+              title="Delete"
+            >
+              {deletingId === tx.id ? (
+                <span className={styles.dots}>…</span>
+              ) : (
+                <TrashIcon width={14} height={14} />
+              )}
+            </button>
           </li>
         );
       })}

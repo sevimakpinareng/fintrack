@@ -3,9 +3,11 @@ import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ApiError } from '../lib/api/client';
 import { useAuth } from '../lib/auth/AuthContext';
+import { useCountUp } from '../lib/useCountUp';
 import { Button } from '../components/ui/Button';
 import { InputField } from '../components/ui/Field';
 import { Logo } from '../components/ui/Logo';
+import { TrendUpIcon, ScaleIcon, SparkleIcon } from '../components/ui/Icons';
 import styles from './AuthForm.module.css';
 
 interface AuthFormProps {
@@ -14,22 +16,76 @@ interface AuthFormProps {
 
 const COPY = {
   login: {
-    title: 'Welcome back',
-    subtitle: 'Sign in to your FinTrack account.',
+    eyebrow: 'Welcome back',
+    title: 'Sign in.',
+    subtitle: 'Pick up right where you left off.',
     submit: 'Sign in',
     switchText: "Don't have an account?",
     switchLink: 'Create one',
     switchTo: '/register',
   },
   register: {
-    title: 'Create your account',
-    subtitle: 'Start tracking your spending in minutes.',
+    eyebrow: 'Personal finance, done simply',
+    title: 'Every euro, tracked.',
+    subtitle: 'Create an account — it takes less than a minute.',
     submit: 'Create account',
     switchText: 'Already have an account?',
     switchLink: 'Sign in',
     switchTo: '/login',
   },
 } as const;
+
+function HeroVisual() {
+  const spent = useCountUp(1240, 1100);
+
+  return (
+    <div className={`${styles.visual} dotGrid`}>
+      <div className={styles.visualInner}>
+        <div className={styles.brand}>
+          <Logo />
+        </div>
+
+        <span className={styles.kicker}>WEB-BASED EXPENSE TRACKING</span>
+
+        <h1 className={styles.heroTitle}>
+          Know where
+          <br />
+          every euro goes.
+        </h1>
+      </div>
+
+      <div className={styles.rule} />
+
+      <div className={styles.bottomRow}>
+        <p className={styles.heroSubtitle}>
+          Track spending, set budgets, and see your month at a glance —
+          without a spreadsheet.
+        </p>
+
+        <div className={styles.statCard}>
+          <div className={styles.statHead}>
+            <span className={styles.statEyebrow}>
+              <ScaleIcon /> Budget this month
+            </span>
+            <span className={styles.statBadge}>
+              <SparkleIcon /> On track
+            </span>
+          </div>
+          <div className={styles.statFigure}>
+            €{spent.toFixed(0)}
+            <span className={styles.statOf}> of €2,000</span>
+          </div>
+          <div className={styles.track}>
+            <div className={styles.fill} style={{ width: '62%' }} />
+          </div>
+          <div className={styles.statFoot}>
+            <TrendUpIcon /> 38% left · 9 days to go
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function AuthForm({ mode }: AuthFormProps) {
   const copy = COPY[mode];
@@ -59,7 +115,6 @@ export function AuthForm({ mode }: AuthFormProps) {
             password: err.fieldErrors.password?.[0],
           });
         }
-        // Show the top-level message unless it's purely field validation.
         if (!err.fieldErrors || err.status !== 400) setFormError(err.message);
         else if (!err.fieldErrors.email && !err.fieldErrors.password) setFormError(err.message);
       } else {
@@ -72,53 +127,54 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
-        <div className={styles.brand}>
-          <Logo />
+      <HeroVisual />
+
+      <div className={styles.formSide}>
+        <div className={`${styles.card} fadeInUp`}>
+          <span className={styles.formKicker}>{copy.eyebrow}</span>
+          <h2 className={styles.formTitle}>{copy.title}</h2>
+          <p className={styles.formSubtitle}>{copy.subtitle}</p>
+
+          {formError && (
+            <div className={styles.alert} role="alert">
+              {formError}
+            </div>
+          )}
+
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            <InputField
+              label="Email"
+              type="email"
+              name="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={fieldErrors.email}
+              required
+            />
+            <InputField
+              label="Password"
+              type="password"
+              name="password"
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              placeholder={mode === 'register' ? 'At least 8 characters' : '••••••••'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              error={fieldErrors.password}
+              hint={mode === 'register' ? 'Use at least 8 characters.' : undefined}
+              required
+            />
+            <Button type="submit" block loading={submitting}>
+              {copy.submit}
+            </Button>
+          </form>
+
+          <p className={styles.switch}>
+            {copy.switchText} <Link to={copy.switchTo}>{copy.switchLink}</Link>
+          </p>
         </div>
-        <h1 className={styles.title}>{copy.title}</h1>
-        <p className={styles.subtitle}>{copy.subtitle}</p>
-
-        {formError && (
-          <div className={styles.alert} role="alert">
-            {formError}
-          </div>
-        )}
-
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <InputField
-            label="Email"
-            type="email"
-            name="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={fieldErrors.email}
-            required
-          />
-          <InputField
-            label="Password"
-            type="password"
-            name="password"
-            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-            placeholder={mode === 'register' ? 'At least 8 characters' : '••••••••'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            error={fieldErrors.password}
-            hint={mode === 'register' ? 'Use at least 8 characters.' : undefined}
-            required
-          />
-          <Button type="submit" block loading={submitting}>
-            {copy.submit}
-          </Button>
-        </form>
-
-        <p className={styles.switch}>
-          {copy.switchText} <Link to={copy.switchTo}>{copy.switchLink}</Link>
-        </p>
       </div>
-      <p className={styles.footnote}>Personal finance & spending analytics</p>
     </div>
   );
 }

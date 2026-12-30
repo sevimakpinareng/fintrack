@@ -1,57 +1,79 @@
 /* ============================================================================
-   FinTrack design system
-   Single source of truth for color, type, spacing, radius and elevation.
-   Components reference these tokens via CSS Modules.
+   FinTrack design system — v4 "Ledger Glass"
+   One confident accent — a vivid emerald/mint signal, fitting for money and
+   growth — carried through deep glass surfaces, ambient color, and real
+   motion. Not a rainbow, not gold-on-black: a single rich hue with depth.
    ========================================================================= */
 
 :root {
-  /* Surfaces & text — calm, paper-light neutrals */
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --surface-2: #f9fafb;
-  --border: #e6e8ec;
-  --border-strong: #d4d7dd;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --text-subtle: #94a3b8;
+  color-scheme: light;
 
-  /* Brand */
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef2ff;
+  --bg: #f3ede3;
+  --bg-elevated: #faf6ef;
+  --surface: #faf6ef;
+  --surface-2: #ece3d4;
+  --surface-glass: rgba(250, 246, 239, 0.72);
+  --border: rgba(20, 16, 10, 0.1);
+  --border-strong: rgba(20, 16, 10, 0.2);
+  --text: #15120d;
+  --text-muted: #65604f;
+  --text-subtle: #938c76;
+  --on-accent: #faf6ef;
 
-  /* Semantic — budget states & money */
-  --success: #15803d;
-  --success-bg: #dcfce7;
-  --warning: #b45309;
-  --warning-bg: #fef3c7;
-  --danger: #b91c1c;
-  --danger-bg: #fee2e2;
-  --income: #15803d;
-  --expense: #dc2626;
+  /* One confident accent: a warm olive-sage — the same yellow undertone
+     as the cream background, not a cool mint/emerald fighting it. */
+  --primary: #5e6f3f;
+  --primary-hover: #4c5a32;
+  --primary-soft: rgba(94, 111, 63, 0.1);
+  --gradient-brand: linear-gradient(135deg, #71855a 0%, #4c5a32 100%);
+  --gradient-brand-soft: rgba(94, 111, 63, 0.08);
+  --gradient-mesh:
+    radial-gradient(700px 500px at 12% -14%, rgba(20, 16, 10, 0.045), transparent 60%),
+    radial-gradient(600px 500px at 104% 14%, rgba(20, 16, 10, 0.03), transparent 60%);
+  --dot-grid: radial-gradient(rgba(20, 16, 10, 0.12) 1px, transparent 1.4px);
 
-  /* Chart palette */
-  --chart-1: #4f46e5;
-  --chart-2: #0ea5e9;
-  --chart-3: #14b8a6;
-  --chart-4: #f59e0b;
-  --chart-5: #ec4899;
-  --chart-6: #8b5cf6;
-  --chart-7: #84cc16;
-  --chart-8: #f43f5e;
+  --success: #5e6f3f;
+  --success-bg: #e7e6d4;
+  --warning: #a8711c;
+  --warning-bg: #f6ecd6;
+  --danger: #b4392a;
+  --danger-bg: #f8e2dd;
+  --income: #5e6f3f;
+  --expense: #b4392a;
 
-  /* Radius */
-  --radius: 14px;
-  --radius-sm: 9px;
+  --chart-1: #5e6f3f;
+  --chart-2: #b1791f;
+  --chart-3: #3e6690;
+  --chart-4: #b4392a;
+  --chart-5: #6f5fa0;
+  --chart-6: #8c6b4e;
+  --chart-7: #2f7a7a;
+  --chart-8: #8a4463;
+
+  --radius: 18px;
+  --radius-lg: 24px;
+  --radius-sm: 10px;
   --radius-pill: 999px;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-sm: 0 1px 2px rgba(10, 20, 16, 0.05), 0 2px 6px rgba(10, 20, 16, 0.05);
+  --shadow-md: 0 10px 26px rgba(10, 20, 16, 0.08), 0 2px 8px rgba(10, 20, 16, 0.05);
+  --shadow-lg: 0 28px 68px rgba(10, 20, 16, 0.18), 0 10px 24px rgba(10, 20, 16, 0.08);
+  --shadow-glow: 0 16px 40px rgba(94, 111, 63, 0.22);
+  --ring: 0 0 0 3px rgba(94, 111, 63, 0.2);
 
-  /* Typography */
+  /* Typography — three deliberate roles: Inter for UI/body, Fraunces
+     (an editorial serif) for display headlines and hero figures, and
+     JetBrains Mono for tabular money figures in lists — precision over
+     decoration. */
+  /* Display type is the hero visual device now, not color: one heavy,
+     oversized grotesk for headlines, tight tracking, huge scale. */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   font-family: var(--font);
   color: var(--text);
@@ -59,8 +81,70 @@
   text-rendering: optimizeLegibility;
 }
 
+/* "Ink" — the primary, default experience: deep warm near-black, off-white
+   text, the same gold signal reading as a precious highlight rather than a
+   wash of color. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Deep green-black, not flat/brownish-black — this is the surface an
+     emerald accent and glass panels need to read as rich rather than dim. */
+  --bg: #070b09;
+  --bg-elevated: #0c120e;
+  --surface: #101713;
+  --surface-2: #17211a;
+  --surface-glass: rgba(16, 23, 19, 0.56);
+  --border: rgba(238, 245, 241, 0.09);
+  --border-strong: rgba(238, 245, 241, 0.17);
+  --text: #eef5f1;
+  --text-muted: #94a49a;
+  --text-subtle: #5d6c64;
+  --on-accent: #06140e;
+
+  --primary: #9db873;
+  --primary-hover: #b2cb8c;
+  --primary-soft: rgba(157, 184, 115, 0.16);
+  --gradient-brand: linear-gradient(135deg, #b2cb8c 0%, #7e9a5a 100%);
+  --gradient-brand-soft: rgba(157, 184, 115, 0.1);
+  /* Ambient color — layered emerald + indigo glows behind the whole app.
+     This, more than any single element, is what separates "flat dark" from
+     a dark theme that feels alive. */
+  --gradient-mesh:
+    radial-gradient(760px 540px at 12% -12%, rgba(240, 240, 235, 0.05), transparent 60%),
+    radial-gradient(640px 540px at 108% 16%, rgba(240, 240, 235, 0.035), transparent 60%);
+  --dot-grid: radial-gradient(rgba(240, 240, 235, 0.14) 1px, transparent 1.4px);
+
+  --success: #9db873;
+  --success-bg: rgba(157, 184, 115, 0.16);
+  --warning: #e0a83f;
+  --warning-bg: rgba(224, 168, 63, 0.14);
+  --danger: #e2695a;
+  --danger-bg: rgba(226, 105, 90, 0.14);
+  --income: #9db873;
+  --expense: #e2695a;
+
+  --chart-1: #e0a83f;
+  --chart-2: #9db873;
+  --chart-3: #6f93bd;
+  --chart-4: #e2695a;
+  --chart-5: #8b86e0;
+  --chart-6: #b08968;
+  --chart-7: #46b3a8;
+  --chart-8: #c76f93;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.62), 0 10px 26px rgba(0, 0, 0, 0.42);
+  --shadow-glow: 0 0 44px rgba(157, 184, 115, 0.3), 0 14px 36px rgba(0, 0, 0, 0.45);
+  --ring: 0 0 0 3px rgba(157, 184, 115, 0.3);
+}
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
 }
 
 html,
@@ -76,6 +160,20 @@ body {
   color: var(--text);
   font-size: 15px;
   line-height: 1.5;
+  transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  position: relative;
+}
+
+/* Subtle film-grain texture over every surface — reads as printed, not flat. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
@@ -83,9 +181,15 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+p {
+  margin: 0;
 }
 
 a {
@@ -100,18 +204,18 @@ button {
   font-family: inherit;
 }
 
-/* Numeric figures align nicely in tables/cards */
 .tabular {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
-/* Visible, consistent keyboard focus everywhere */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Screen-reader-only helper for accessible labels */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -124,9 +228,110 @@ button {
   border: 0;
 }
 
+::selection {
+  background: var(--primary);
+  color: var(--on-accent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ---------------------------------------------------------------------
+   Motion — a confident reveal (opacity + lift + a hint of blur), and a
+   reusable pointer-tracked tilt used on "hero" surfaces (stat tiles,
+   budget card, hero preview). Both respect reduced-motion.
+   --------------------------------------------------------------------- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.fadeInUp {
+  animation: fadeInUp 0.6s var(--ease-out) both;
+}
+
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateZ(0) scale(var(--tilt-scale, 1));
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+  will-change: transform;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Reusable glass-panel treatment: translucent surface, blurred backdrop,
+   a hairline border catching the light, real depth via layered shadow. */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+/* A faint dotted field — texture and depth without introducing color. */
+.dotGrid {
+  background-image: var(--dot-grid);
+  background-size: 18px 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .tilt {
+    transform: none !important;
   }
 }

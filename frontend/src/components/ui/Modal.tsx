@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { CloseIcon } from './Icons';
 import styles from './Modal.module.css';
 
 interface ModalProps {
@@ -44,7 +45,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         <header className={styles.header}>
           <h2 className={styles.title}>{title}</h2>
           <button className={styles.close} onClick={onClose} aria-label="Close dialog">
-            &times;
+            <CloseIcon width={16} height={16} />
           </button>
         </header>
         <div className={styles.body}>{children}</div>

@@ -6,6 +6,7 @@ import { categoryApi } from '../lib/api/endpoints';
 import { Button } from './ui/Button';
 import { InputField } from './ui/Field';
 import { Modal } from './ui/Modal';
+import { TagIcon, TrashIcon } from './ui/Icons';
 import styles from './ManageCategoriesModal.module.css';
 
 interface ManageCategoriesModalProps {
@@ -82,14 +83,19 @@ export function ManageCategoriesModal({
           <ul className={styles.list}>
             {categories.map((c) => (
               <li key={c.id} className={styles.item}>
-                <span className={styles.name}>{c.name}</span>
+                <span className={styles.itemLeft}>
+                  <span className={styles.tagIcon} aria-hidden="true">
+                    <TagIcon width={14} height={14} />
+                  </span>
+                  <span className={styles.name}>{c.name}</span>
+                </span>
                 <button
                   className={styles.remove}
                   onClick={() => handleDelete(c.id)}
                   disabled={deletingId === c.id}
                   aria-label={`Delete ${c.name}`}
                 >
-                  {deletingId === c.id ? '…' : 'Delete'}
+                  {deletingId === c.id ? '…' : <TrashIcon width={14} height={14} />}
                 </button>
               </li>
             ))}

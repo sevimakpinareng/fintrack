@@ -4,15 +4,16 @@ import { budgetApi, transactionApi, categoryApi } from '../lib/api/endpoints';
 import { addMonths, currentMonth, formatMonthLabel, monthDateRange, sumMoney } from '../lib/format';
 import { Layout } from '../components/Layout';
 import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
+import { Section } from '../components/ui/Section';
 import { Spinner } from '../components/ui/Spinner';
+import { MonthHero } from '../components/MonthHero';
 import { BudgetStatusCard } from '../components/BudgetStatusCard';
 import { CategoryBreakdownChart } from '../components/CategoryBreakdownChart';
-import { StatTiles } from '../components/StatTiles';
 import { TransactionList } from '../components/TransactionList';
 import { AddTransactionModal } from '../components/AddTransactionModal';
 import { SetBudgetModal } from '../components/SetBudgetModal';
 import { ManageCategoriesModal } from '../components/ManageCategoriesModal';
+import { PlusIcon } from '../components/ui/Icons';
 import styles from './Dashboard.module.css';
 
 type ModalKind = 'add' | 'budget' | 'categories' | null;
@@ -105,88 +106,66 @@ export default function Dashboard() {
   }
 
   return (
-    <Layout
-      actions={
-        <Button onClick={() => setModal('add')}>
-          <span aria-hidden="true">＋</span> Add transaction
-        </Button>
-      }
-    >
-      <div className={styles.monthBar}>
-        <button
-          className={styles.monthNav}
-          onClick={() => setMonth((m) => addMonths(m, -1))}
-          aria-label="Previous month"
-        >
-          ‹
-        </button>
-        <h1 className={styles.monthTitle}>{formatMonthLabel(month)}</h1>
-        <button
-          className={styles.monthNav}
-          onClick={() => setMonth((m) => addMonths(m, 1))}
-          aria-label="Next month"
-        >
-          ›
-        </button>
-        {month !== currentMonth() && (
-          <button className={styles.todayBtn} onClick={() => setMonth(currentMonth())}>
-            Today
-          </button>
-        )}
-      </div>
+    <Layout>
+      <MonthHero
+        monthLabel={formatMonthLabel(month)}
+        isCurrentMonth={month === currentMonth()}
+        onPrev={() => setMonth((m) => addMonths(m, -1))}
+        onNext={() => setMonth((m) => addMonths(m, 1))}
+        onToday={() => setMonth(currentMonth())}
+        income={totals.income}
+        expenses={totals.expenses}
+        net={totals.net}
+        action={
+          <Button onClick={() => setModal('add')}>
+            <PlusIcon width={16} height={16} /> Add transaction
+          </Button>
+        }
+      />
 
       {loadError ? (
-        <Card>
-          <div className={styles.errorState}>
-            <p className={styles.errorTitle}>Couldn't load your data</p>
-            <p className={styles.errorHint}>
-              Make sure the backend API is running, then try again.
-            </p>
-            <Button onClick={() => void load()}>Retry</Button>
-          </div>
-        </Card>
+        <div className={styles.errorState}>
+          <p className={styles.errorTitle}>Couldn't load your data</p>
+          <p className={styles.errorHint}>Make sure the backend API is running, then try again.</p>
+          <Button onClick={() => void load()}>Retry</Button>
+        </div>
       ) : loading ? (
         <div className={styles.loading}>
-          <Spinner size={28} />
+          <Spinner size={26} />
         </div>
       ) : (
-        <div className={styles.grid}>
-          <div className={styles.stats}>
-            <StatTiles income={totals.income} expenses={totals.expenses} net={totals.net} />
+        <>
+          <div className="fadeInUp" style={{ animationDelay: '40ms' }}>
+            <BudgetStatusCard month={month} status={summary} onEdit={() => setModal('budget')} />
           </div>
 
-          <div className={styles.budget}>
-            <BudgetStatusCard
-              month={month}
-              status={summary}
-              onEdit={() => setModal('budget')}
-            />
-          </div>
+          <div className={styles.grid}>
+            <div className={`${styles.transactions} fadeInUp`} style={{ animationDelay: '100ms' }}>
+              <Section eyebrow={`${transactions.length} entries`} title="Recent transactions">
+                <TransactionList
+                  transactions={transactions}
+                  categoryNames={categoryNames}
+                  onDelete={handleDelete}
+                  deletingId={deletingId}
+                />
+              </Section>
+            </div>
 
-          <div className={styles.chart}>
-            <Card
-              title="Spending by category"
-              action={
-                <Button variant="ghost" onClick={() => setModal('categories')}>
-                  Manage
-                </Button>
-              }
-            >
-              <CategoryBreakdownChart breakdown={breakdown} />
-            </Card>
+            <div className={`${styles.breakdown} fadeInUp`} style={{ animationDelay: '160ms' }}>
+              <Section
+                eyebrow="By category"
+                title="Where it went"
+                action={
+                  <Button variant="ghost" onClick={() => setModal('categories')}>
+                    Manage
+                  </Button>
+                }
+              >
+                <CategoryBreakdownChart breakdown={breakdown} />
+              </Section>
+            </div>
           </div>
-
-          <div className={styles.transactions}>
-            <Card title="Recent transactions">
-              <TransactionList
-                transactions={transactions}
-                categoryNames={categoryNames}
-                onDelete={handleDelete}
-                deletingId={deletingId}
-              />
-            </Card>
-          </div>
-        </div>
+        </>
       )}
 
       <AddTransactionModal

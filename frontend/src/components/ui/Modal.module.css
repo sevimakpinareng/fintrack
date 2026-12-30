@@ -1,57 +1,71 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
+  background: rgba(8, 7, 14, 0.5);
+  backdrop-filter: blur(6px) saturate(140%);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: 24px 16px;
   overflow-y: auto;
   z-index: 50;
-  animation: fade 0.15s ease;
+  animation: fade 0.18s ease;
 }
 
 .dialog {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   width: 100%;
   max-width: 460px;
   margin-top: 6vh;
-  animation: pop 0.16s ease;
+  animation: pop 0.22s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.dialog::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--gradient-brand);
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px;
+  padding: 20px 22px 18px;
   border-bottom: 1px solid var(--border);
 }
 
 .title {
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-size: 17px;
 }
 
 .close {
   border: none;
-  background: transparent;
-  font-size: 26px;
-  line-height: 1;
+  background: var(--surface-2);
   color: var(--text-muted);
   cursor: pointer;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  transition: all 0.15s ease;
 }
 .close:hover {
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--danger-bg);
+  color: var(--danger);
+  transform: rotate(90deg);
 }
 
 .body {
-  padding: 20px;
+  padding: 22px;
 }
 
 @keyframes fade {
@@ -63,6 +77,6 @@
 @keyframes pop {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(14px) scale(0.97);
   }
 }

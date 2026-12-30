@@ -1,7 +1,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 17px;
 }
 
 .alert {
@@ -30,15 +30,19 @@
 }
 
 .typeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: none;
   background: transparent;
-  padding: 9px;
-  border-radius: 6px;
+  padding: 10px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s var(--ease-out);
 }
 .typeBtn[data-active='true'][data-variant='expense'] {
   background: var(--surface);

@@ -38,7 +38,7 @@ No sign-up barrier: **register with any email and password** to explore — data
 - 💸 **Transactions** — full CRUD for income & expenses, with amount, type, description, date, and category. Filter by type, category and date range, with sorting and pagination.
 - 🏷️ **Categories** — per-user categories with case-insensitive unique names; deleting one keeps its transactions (they become "Uncategorized").
 - 🎯 **Monthly budgets** — set a limit per month and get a computed status: **under**, **warning** (≥ 80%), or **over** (> 100%), with remaining amount and percentage used.
-- 📊 **Analytics** — a Recharts breakdown of spending by category, plus income / expense / net tiles for the month.
+- 📊 **Analytics** — a ranked category breakdown and a month-at-a-glance net figure, hand-built (no charting library) to match the product's own design system.
 - 🚦 **Over-budget warnings** — the budget card turns green → amber → red with a clear message as you approach and exceed the limit.
 - 📱 **Responsive & accessible** — works on mobile widths; labelled, keyboard-usable forms with visible focus states.
 - 🐳 **Containerized** — one command (`docker-compose up --build`) runs the entire stack.
@@ -48,7 +48,7 @@ No sign-up barrier: **register with any email and password** to explore — data
 
 **Frontend**
 - React 18 + TypeScript, built with Vite
-- React Router for routing, Recharts for charts
+- React Router for routing; charts and visualizations are hand-built (no charting library)
 - CSS Modules with a design-token system (no UI framework bloat)
 
 **Backend**

@@ -1,64 +1,38 @@
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  padding: 22px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Accent strip down the left edge, tinted by status. */
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-}
-.card[data-status='under']::before {
-  background: var(--success);
-}
-.card[data-status='warning']::before {
-  background: var(--warning);
-}
-.card[data-status='over']::before {
-  background: var(--danger);
-}
-.card[data-status='none']::before {
-  background: var(--border-strong);
-}
-
-.head {
+.row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
-.headRight {
+.label {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
 }
 
 .eyebrow {
-  margin: 0 0 2px;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   color: var(--text-subtle);
 }
 
-.month {
-  font-size: 18px;
-}
-
 .pill {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
 }
 .pill[data-status='under'] {
@@ -74,34 +48,30 @@
   color: var(--danger);
 }
 
-.amounts {
+.meterLine {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.spent {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .spentValue {
+  font-family: var(--font-display);
   font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.008em;
 }
 
-.spentLabel {
-  font-size: 13px;
+.spentOf {
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
 .percent {
-  font-size: 20px;
-  font-weight: 700;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
 }
 .percent[data-status='under'] {
   color: var(--success);
@@ -114,9 +84,8 @@
 }
 
 .track {
-  height: 10px;
+  height: 5px;
   background: var(--surface-2);
-  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
@@ -124,16 +93,18 @@
 .fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  transition: width 0.4s ease;
+  transition: width 0.6s var(--ease-out);
+  background-size: 200% 100%;
 }
 .fill[data-status='under'] {
-  background: var(--success);
+  background-color: var(--success);
 }
 .fill[data-status='warning'] {
-  background: var(--warning);
+  background-color: var(--warning);
 }
 .fill[data-status='over'] {
-  background: var(--danger);
+  background-image: linear-gradient(90deg, var(--danger), #e08873, var(--danger));
+  animation: shimmer 2.2s linear infinite;
 }
 
 .footer {
@@ -141,7 +112,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
 }
 
 .message {
@@ -159,7 +129,7 @@
 }
 
 .remaining {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--success);
   white-space: nowrap;
@@ -168,22 +138,15 @@
   color: var(--danger);
 }
 
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 10px 0 6px;
-}
-
 .emptyText {
   margin: 0;
   color: var(--text-muted);
   font-size: 14px;
 }
 
-@media (max-width: 520px) {
-  .spentValue {
-    font-size: 26px;
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

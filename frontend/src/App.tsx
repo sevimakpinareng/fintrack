@@ -6,8 +6,8 @@ import { FullPageSpinner } from './components/ui/Spinner';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
-// Code-split the dashboard so the charting library (recharts) isn't shipped in
-// the initial auth-page bundle.
+// Code-split the dashboard so its bundle isn't shipped in the initial
+// auth-page load.
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 
 // Keeps authenticated users out of the auth pages.

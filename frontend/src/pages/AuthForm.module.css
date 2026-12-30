@@ -1,45 +1,207 @@
 .page {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: var(--bg);
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Left: the oversized, confident display type IS the visual — not an
+   accent color. A faint dotted field gives it texture and depth.
+   --------------------------------------------------------------------- */
+
+.visual {
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: 56px 64px;
+}
+
+@media (max-width: 960px) {
+  .visual {
+    padding: 40px 24px;
+  }
+}
+
+.visualInner {
+  animation: fadeInUp 0.6s var(--ease-out) both;
+}
+
+.brand {
+  margin-bottom: 56px;
+}
+
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-subtle);
+  margin-bottom: 18px;
+}
+
+.heroTitle {
+  font-size: clamp(40px, 6.4vw, 88px);
+  line-height: 0.98;
+  color: var(--text);
+}
+
+.rule {
+  height: 1px;
+  background: var(--border-strong);
+  margin: 44px 0 28px;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.heroSubtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 30ch;
+}
+
+/* The stat card: plain, flat, a hairline border — the only color in it
+   is the functional green of "on track" / the progress fill. */
+.statCard {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.statHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.statEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.statEyebrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.statBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-bg);
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+}
+.statBadge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.statFigure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.statOf {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.track {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--success);
+}
+
+.statFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.statFoot svg {
+  width: 13px;
+  height: 13px;
+  color: var(--success);
+}
+
+/* ---------------------------------------------------------------------
+   Right: a plain, flat form panel — hairline border, no glass, no glow.
+   --------------------------------------------------------------------- */
+
+.formSide {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: 24px;
-  background:
-    radial-gradient(1200px 600px at 50% -10%, var(--primary-soft), transparent 70%),
-    var(--bg);
+  padding: 40px 32px;
+  border-left: 1px solid var(--border);
 }
 
 .card {
   width: 100%;
-  max-width: 400px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
-  padding: 32px;
+  max-width: 380px;
 }
 
-.brand {
-  margin-bottom: 22px;
+.formKicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: 10px;
 }
 
-.title {
-  font-size: 22px;
-  margin-bottom: 4px;
+.formTitle {
+  font-size: clamp(30px, 3.4vw, 38px);
+  margin-bottom: 8px;
 }
 
-.subtitle {
-  margin: 0 0 22px;
+.formSubtitle {
+  margin: 0 0 28px;
   color: var(--text-muted);
   font-size: 14px;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
 .alert {
@@ -52,15 +214,14 @@
   margin-bottom: 16px;
 }
 
-.switch {
-  margin: 20px 0 0;
-  text-align: center;
-  font-size: 14px;
-  color: var(--text-muted);
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
 }
 
-.footnote {
-  font-size: 12px;
-  color: var(--text-subtle);
-  margin: 0;
+.switch {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
 }

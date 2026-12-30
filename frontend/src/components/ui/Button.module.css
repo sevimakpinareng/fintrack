@@ -3,27 +3,32 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 16px;
-  height: 40px;
+  padding: 0 18px;
+  height: 42px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.005em;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    transform 0.05s ease,
-    box-shadow 0.15s ease;
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.25s ease,
+    color 0.18s ease;
   white-space: nowrap;
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.99);
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -32,21 +37,46 @@
 }
 
 .primary {
-  background: var(--primary);
-  color: #fff;
+  background: var(--gradient-brand);
+  color: var(--on-accent);
   box-shadow: var(--shadow-sm);
 }
+
+/* A single diagonal shine sweeps across on hover — a quiet, premium touch
+   rather than a glow wash. */
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 80%
+  );
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  transition: background-position 0.65s var(--ease-out);
+}
+.primary:hover:not(:disabled)::after {
+  background-position: -50% 0;
+}
 .primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  transform: translateY(-1.5px);
+  box-shadow: var(--shadow-glow);
 }
 
 .secondary {
   background: var(--surface);
   color: var(--text);
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 .secondary:hover:not(:disabled) {
   background: var(--surface-2);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .ghost {
@@ -63,5 +93,5 @@
   color: var(--danger);
 }
 .danger:hover:not(:disabled) {
-  background: #fbcaca;
+  filter: brightness(0.96);
 }

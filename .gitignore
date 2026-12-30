@@ -26,3 +26,9 @@ coverage/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Vite internal temp files
+vite.config.ts.timestamp-*
+
+# Files Claude delivered to chat (not project output)
+/Claude outputs/

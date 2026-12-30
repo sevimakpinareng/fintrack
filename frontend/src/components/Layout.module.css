@@ -2,21 +2,40 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-mesh);
+  pointer-events: none;
 }
 
 .header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.header[data-scrolled='true'] {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom-color: var(--border);
 }
 
 .headerInner {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 18px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,13 +45,28 @@
 .right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .user {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--gradient-brand);
+  flex-shrink: 0;
 }
 
 .email {
@@ -45,25 +79,28 @@
 }
 
 .logout {
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 .logout:hover {
-  background: var(--surface-2);
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .main {
   flex: 1;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: 36px 24px 80px;
 }
 
 @media (max-width: 640px) {
@@ -71,6 +108,10 @@
     display: none;
   }
   .right {
-    gap: 10px;
+    gap: 8px;
+  }
+  .user {
+    padding-left: 8px;
+    gap: 8px;
   }
 }

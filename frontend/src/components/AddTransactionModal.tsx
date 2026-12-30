@@ -7,6 +7,7 @@ import { todayInput } from '../lib/format';
 import { Button } from './ui/Button';
 import { InputField, SelectField } from './ui/Field';
 import { Modal } from './ui/Modal';
+import { TrendDownIcon, TrendUpIcon } from './ui/Icons';
 import styles from './ModalForm.module.css';
 
 interface AddTransactionModalProps {
@@ -98,7 +99,7 @@ export function AddTransactionModal({
             data-variant="expense"
             onClick={() => setType('EXPENSE')}
           >
-            Expense
+            <TrendDownIcon width={15} height={15} /> Expense
           </button>
           <button
             type="button"
@@ -107,7 +108,7 @@ export function AddTransactionModal({
             data-variant="income"
             onClick={() => setType('INCOME')}
           >
-            Income
+            <TrendUpIcon width={15} height={15} /> Income
           </button>
         </div>
 
